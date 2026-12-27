@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Send, Loader2 } from "lucide-react";
 import { sendContactEmail } from "@/app/actions";
+import { trackEnquiry } from "@/utils/trackEnquiry";
 import SuccessPopover from "@/components/SuccessPopover";
 import Turnstile from "@/components/Turnstile";
 
@@ -67,6 +68,7 @@ const ContactForm = () => {
         });
 
         if (response.success) {
+          trackEnquiry();
           setIsSuccessOpen(true);
           setForm({
             name: "",

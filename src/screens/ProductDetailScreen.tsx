@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import type { Product } from "@/data/products";
 import { Loader2 } from "lucide-react";
 import { sendContactEmail } from "@/app/actions";
+import { trackEnquiry } from "@/utils/trackEnquiry";
 import SuccessPopover from "@/components/SuccessPopover";
 import Turnstile from "@/components/Turnstile";
 
@@ -106,6 +107,7 @@ export default function ProductDetailScreen({
       });
 
       if (response.success) {
+        trackEnquiry();
         setIsSuccessOpen(true);
         setForm({ name: "", email: "", phone: "", message: "" });
         setTurnstileToken("");
