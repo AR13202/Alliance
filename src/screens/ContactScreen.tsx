@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Loader2 } from "lucide-react";
 import { sendContactEmail } from "@/app/actions";
+import { trackEnquiry } from "@/utils/trackEnquiry";
 import SuccessPopover from "@/components/SuccessPopover";
 import Turnstile from "@/components/Turnstile";
 
@@ -51,6 +52,7 @@ export default function ContactScreen() {
       });
 
       if (response.success) {
+        trackEnquiry();
         setIsSuccessOpen(true);
         setForm({
           name: "",

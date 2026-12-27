@@ -88,6 +88,8 @@ export default function RootLayout({
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID_NEW;
+  const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID;
+  const tagId = gaId || adsId;
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -143,7 +145,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
-        {gtmId && (
+        {/* {gtmId && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${gtmId}`}
@@ -157,7 +159,7 @@ export default function RootLayout({
               `}
             </Script>
           </>
-        )}
+        )} */}
       </head>
       <body className="bg-background text-foreground antialiased font-outline" suppressHydrationWarning>
         <Providers>
@@ -166,10 +168,10 @@ export default function RootLayout({
           <SpeedInsights />
           <Analytics />
         </Providers>
-        {gaId && (
+        {tagId && (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${tagId}`}
               strategy="afterInteractive"
             />
             <Script id="google-analytics" strategy="afterInteractive">
@@ -177,12 +179,13 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${gaId}');
+                ${gaId ? `gtag('config', '${gaId}');` : ""}
+                ${adsId ? `gtag('config', '${adsId}');` : ""}
               `}
             </Script>
           </>
         )} 
-        {gtmId && (
+        {/* {gtmId && (
         <noscript>
             <iframe
               src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
@@ -191,7 +194,7 @@ export default function RootLayout({
               style={{ display: "none", visibility: "hidden" }}
             />
           </noscript>
-        )}
+        )} */}
         {/* cloudflare script */}
         <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7dcc8ea8dc4644c88c90b32e4f5abfa2"}'></script>
       </body>
