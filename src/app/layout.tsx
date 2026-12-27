@@ -87,6 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
+  const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
   const schemaGraph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -142,6 +143,21 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
         />
+        {gtmId && (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gtmId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-ads-tag" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+              `}
+            </Script>
+          </>
+        )}
       </head>
       <body className="bg-background text-foreground antialiased font-outline" suppressHydrationWarning>
         <Providers>
@@ -165,6 +181,16 @@ export default function RootLayout({
               `}
             </Script>
           </>
+        )} 
+        {gtmId && (
+        <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
         )}
         {/* cloudflare script */}
         <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "7dcc8ea8dc4644c88c90b32e4f5abfa2"}'></script>
